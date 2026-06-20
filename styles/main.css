@@ -1,0 +1,298 @@
+
+@import url("./bubbleComplex.css");
+@import url('./map.css');
+@import url('./areachart.css');
+@import url('./butterfly.css');
+@import url('./combochart.css');
+@import url('./donutchart.css');
+@import url('./income_complex.css');
+/* div{
+    border: solid black;
+} */
+
+/* svg{
+    border: solid pink;
+}
+
+div{
+    border: solid black;}
+ */
+
+.text section{
+    height:650px;
+    width: 100%;
+}
+html, body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    height:100vh;
+    scroll-behavior: smooth;
+    scroll-snap-type: both mandatory; /* Enables vertical snap scrolling */
+    overflow-y: scroll;
+}
+
+
+.homepage {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    transition: opacity 0.5s ease;
+    background-color: #07091ff2;
+}
+
+.circle-container {
+    position: relative;
+    width: 750px;
+    height: 750px;
+    overflow: visible;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease;
+    overflow: hidden;
+    position: relative;
+    background-color: #9cdde4cd;
+}
+
+.circle-container:hover .circle {
+    transform: scale(1.1);
+}
+
+.circle-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 80%;
+    width: 80%;
+    gap: 50px;
+}
+.main-heading {
+    color: white;
+    font-size: 3.5rem;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 
+        0 0 10px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(0, 0, 0, 0.7),
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    animation: glowPulse 2.5s infinite;
+}
+
+.sub-heading {
+    color: white;
+    font-size: 1.5rem;
+    text-shadow: 
+        0 0 8px rgba(0, 0, 0, 0.9),
+        0 0 15px rgba(0, 0, 0, 0.8),
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+    letter-spacing: 1px;
+    margin-bottom: -120px;
+}
+
+.tooltip {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    white-space: nowrap;
+    z-index: 3;
+}
+
+/* click here to view the chart button */
+.tooltip:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.8) transparent transparent;
+}
+
+.circle-container:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Expanding circle animation */
+.expanding-circle {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 350px;
+    height: 350px;
+    background-color: #adf6f4a0;
+    border-radius: 50%;
+    z-index: 10;
+    transition: transform 0.8s ease-out;
+    display: none;
+}
+
+.expanding-circle.expand {
+    transform: translate(-50%, -50%) scale(20);
+}
+
+/* Content Area */
+.visualization-content {
+    display: none;
+    opacity: 1;
+    width: 100%;
+    transition: opacity 0.5s ease;
+    padding-top: 0px;
+    background-color: white; /* or another color you prefer */
+    position: relative;
+    z-index: 20; /* Higher than the expanding circle's z-index of 10 */
+    
+}
+
+/* Back Button */
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: none;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+@keyframes glowPulse {
+    0% { text-shadow: 0 0 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 0, 0, 0.8), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
+    50% { text-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 0 25px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 0, 0, 0.7), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
+    100% { text-shadow: 0 0 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 0, 0, 0.8), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
+}
+
+/* Chart section base styles */
+.chart-section {
+    background-color: #e3f2fd;
+    position: relative;
+    padding: 10px;
+    /* margin: 1px 0; */
+    /* border-radius: 1px; */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    margin-bottom: 0px;
+    /*flex-wrap: wrap;*/
+    max-height: fit-content;
+    min-height: 100vh;
+    width: 100vw;
+    
+    justify-content: center;
+    /* border: solid blueviolet; */
+ 
+    scroll-snap-align: start;
+    opacity: 1;
+    transition: None;
+}
+
+
+.background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This makes the video cover the container like background-size: cover */
+    z-index: -1; /* Places the video behind other content */
+  }
+.chart-section.active {
+    opacity: 1;
+    /* transform: scale(1.05); Slight zoom effect */
+}
+
+/* .horizontalContent{
+    display: flex;
+  width:100%;
+  border: #000;
+  
+} */
+
+/* combo chart */
+.text-section {
+    height: 650px;
+    width: relative 100%;
+    position: sticky;
+    top:0;
+    background-color: #e3f2fd;
+    border-radius: 15px; 
+    padding: 20px; 
+    
+    display: flex;
+    margin-bottom: 5%;
+    flex-direction: column;
+    justify-content: center;
+    /* margin-top:20%; */
+    align-items: center; 
+    text-align: center; 
+    font-family: Arial, sans-serif; 
+    
+   
+}
+.chart-header {
+    top: 0;
+    background-color: #e3f2fd;
+    padding: 20px;
+    display: flex;
+    width: 100%;
+}

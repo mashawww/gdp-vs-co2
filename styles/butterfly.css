@@ -1,0 +1,33 @@
+.butterfly-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* position: relative; */
+    margin: 0 auto;
+    width: fit-content;
+    height: fit-content;
+}
+  
+#wingLeft{
+    transform: rotate(90deg);
+    transform-origin: center;
+}
+#wingRight{
+    transform: rotate(90deg);
+    transform-origin: center;
+}
+  
+.country-label {
+    height: 30px; /* Fixed height for each label */
+    display: flex;
+    align-items: center; /* Center text vertically */
+    justify-content: center; /* Center text horizontally */
+    width: 100px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    opacity: 0.85;
+}
+
+.but-labels{
+    font-family: Arial, Helvetica, sans-serif;
+    opacity: 0.85;
+}

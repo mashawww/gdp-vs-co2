@@ -1,0 +1,45 @@
+
+.donutchart-container {
+    display:flex;
+    background-color: white;
+    fill:white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+  
+}
+
+.tooltip {
+    pointer-events: none;
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    transition: opacity 0.2s ease;
+}
+
+svg text {
+    user-select: none;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:left;
+    gap: 10px;
+    margin-top: 10px;
+    margin-right:50px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-color {
+    width: 15px;
+    height: 15px;
+    border-radius: 2px;
+}

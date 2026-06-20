@@ -1,0 +1,24 @@
+.highlighted{
+    opacity: 1;
+    stroke: black;
+}
+
+.faded{
+    opacity: 0.15;
+    stroke: none;
+}
+
+#bubbleBar{
+    display: flex; /* Enables horizontal alignment */
+    margin-top: 20px;
+    justify-content: center;
+}
+/* #rightBar{
+    transform: rotate(0.25turn);
+    transform-origin: 120px 120px;
+} */
+.container{
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
